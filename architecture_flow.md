@@ -6,21 +6,25 @@ PromptLock is a decentralized application (dApp) that combines **Lit Protocol** 
 
 ```mermaid
 graph TD
-    User[User / Creator] -->|1. Enter Prompt| App[PromptLock App]
+    User[User / Creator] --> App[PromptLock App]
     
     subgraph "Encryption Layer (Lit Protocol)"
-        App -->|2. Encrypt Request| LitNode[Lit Protocol Nodes]
-        LitNode -->|3. Return Encrypted Data + Keys| App
+
+        App --> LitNode(Lit Protocol Nodes)
+        LitNode --> App
     end
     
     subgraph "Storage Layer (Arweave/Irys)"
-        App -->|4. Pay Storage Fee (ETH)| MetaMask[MetaMask Wallet]
-        App -->|5. Upload Encrypted Data| Irys[Irys Network]
-        Irys -->|6. Permanent Storage| Arweave[Arweave Blockchain]
-        Irys -->|7. Return Transaction ID| App
+
+        App --> MetaMask(MetaMask Wallet)
+        App --> Irys(Irys Network)
+        Irys --> Arweave(Arweave Blockchain)
+        Irys --> App
     end
     
-    App -->|8. Display Success| User
+    App --> User
+
+
 ```
 
 ---
